@@ -1,0 +1,341 @@
+{
+  "nodes": [
+    {
+      "id": "c-rel-model",
+      "label": "Concept",
+      "properties": {
+        "name": "Relational Model",
+        "difficulty": "Beginner"
+      }
+    },
+    {
+      "id": "c-norm-1nf",
+      "label": "Concept",
+      "properties": {
+        "name": "1st Normal Form (1NF)",
+        "difficulty": "Beginner"
+      }
+    },
+    {
+      "id": "c-norm-2nf",
+      "label": "Concept",
+      "properties": {
+        "name": "2nd Normal Form (2NF)",
+        "difficulty": "Intermediate"
+      }
+    },
+    {
+      "id": "c-norm-3nf",
+      "label": "Concept",
+      "properties": {
+        "name": "3rd Normal Form (3NF)",
+        "difficulty": "Intermediate"
+      }
+    },
+    {
+      "id": "c-indexing",
+      "label": "Concept",
+      "properties": {
+        "name": "B-Tree Indexing",
+        "difficulty": "Intermediate"
+      }
+    },
+    {
+      "id": "c-acid-atomicity",
+      "label": "Concept",
+      "properties": {
+        "name": "ACID Atomicity",
+        "difficulty": "Intermediate"
+      }
+    },
+    {
+      "id": "c-acid-isolation",
+      "label": "Concept",
+      "properties": {
+        "name": "Isolation Levels (Dirty/Phantom Reads)",
+        "difficulty": "Advanced"
+      }
+    },
+    {
+      "id": "c-dist-2pc",
+      "label": "Concept",
+      "properties": {
+        "name": "Two-Phase Commit (2PC)",
+        "difficulty": "Advanced"
+      }
+    },
+    {
+      "id": "c-nosql-doc",
+      "label": "Concept",
+      "properties": {
+        "name": "Document Stores & Schema Flexibility",
+        "difficulty": "Intermediate"
+      }
+    },
+    {
+      "id": "c-cache-redis",
+      "label": "Concept",
+      "properties": {
+        "name": "In-Memory Caching & TTL",
+        "difficulty": "Intermediate"
+      }
+    },
+    {
+      "id": "c-sec-sql-inj",
+      "label": "Concept",
+      "properties": {
+        "name": "Parameterized Queries & Injection Defense",
+        "difficulty": "Beginner"
+      }
+    },
+    {
+      "id": "c-sec-hmac",
+      "label": "Concept",
+      "properties": {
+        "name": "HMAC Cryptographic Signatures",
+        "difficulty": "Intermediate"
+      }
+    },
+    {
+      "id": "quiz-dbms-101",
+      "label": "Quiz",
+      "properties": {
+        "title": "Mastering Relational Databases & Normalization"
+      }
+    },
+    {
+      "id": "quiz-nosql-graph",
+      "label": "Quiz",
+      "properties": {
+        "title": "NoSQL, Key-Value Caching & Graph Databases"
+      }
+    },
+    {
+      "id": "quiz-acid-trans",
+      "label": "Quiz",
+      "properties": {
+        "title": "ACID Transactions & Two-Phase Commit (2PC)"
+      }
+    },
+    {
+      "id": "quiz-app-sec",
+      "label": "Quiz",
+      "properties": {
+        "title": "Application Security, RBAC & Data Integrity"
+      }
+    },
+    {
+      "id": "u-stud-01",
+      "label": "Learner",
+      "properties": {
+        "name": "Alex Mercer"
+      }
+    },
+    {
+      "id": "u-stud-02",
+      "label": "Learner",
+      "properties": {
+        "name": "Keerthi S"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "c-rel-model_PREREQUISITE_OF_c-norm-1nf",
+      "source": "c-rel-model",
+      "target": "c-norm-1nf",
+      "relationship": "PREREQUISITE_OF",
+      "properties": {
+        "weight": 1
+      }
+    },
+    {
+      "id": "c-norm-1nf_PREREQUISITE_OF_c-norm-2nf",
+      "source": "c-norm-1nf",
+      "target": "c-norm-2nf",
+      "relationship": "PREREQUISITE_OF",
+      "properties": {
+        "weight": 1
+      }
+    },
+    {
+      "id": "c-norm-2nf_PREREQUISITE_OF_c-norm-3nf",
+      "source": "c-norm-2nf",
+      "target": "c-norm-3nf",
+      "relationship": "PREREQUISITE_OF",
+      "properties": {
+        "weight": 1
+      }
+    },
+    {
+      "id": "c-rel-model_PREREQUISITE_OF_c-indexing",
+      "source": "c-rel-model",
+      "target": "c-indexing",
+      "relationship": "PREREQUISITE_OF",
+      "properties": {
+        "weight": 1
+      }
+    },
+    {
+      "id": "c-rel-model_PREREQUISITE_OF_c-acid-atomicity",
+      "source": "c-rel-model",
+      "target": "c-acid-atomicity",
+      "relationship": "PREREQUISITE_OF",
+      "properties": {
+        "weight": 1
+      }
+    },
+    {
+      "id": "c-acid-atomicity_PREREQUISITE_OF_c-acid-isolation",
+      "source": "c-acid-atomicity",
+      "target": "c-acid-isolation",
+      "relationship": "PREREQUISITE_OF",
+      "properties": {
+        "weight": 2
+      }
+    },
+    {
+      "id": "c-acid-isolation_PREREQUISITE_OF_c-dist-2pc",
+      "source": "c-acid-isolation",
+      "target": "c-dist-2pc",
+      "relationship": "PREREQUISITE_OF",
+      "properties": {
+        "weight": 3
+      }
+    },
+    {
+      "id": "c-rel-model_PREREQUISITE_OF_c-nosql-doc",
+      "source": "c-rel-model",
+      "target": "c-nosql-doc",
+      "relationship": "PREREQUISITE_OF",
+      "properties": {
+        "weight": 1
+      }
+    },
+    {
+      "id": "c-nosql-doc_PREREQUISITE_OF_c-cache-redis",
+      "source": "c-nosql-doc",
+      "target": "c-cache-redis",
+      "relationship": "PREREQUISITE_OF",
+      "properties": {
+        "weight": 1
+      }
+    },
+    {
+      "id": "c-sec-sql-inj_PREREQUISITE_OF_c-sec-hmac",
+      "source": "c-sec-sql-inj",
+      "target": "c-sec-hmac",
+      "relationship": "PREREQUISITE_OF",
+      "properties": {
+        "weight": 2
+      }
+    },
+    {
+      "id": "c-norm-3nf_TESTED_IN_quiz-dbms-101",
+      "source": "c-norm-3nf",
+      "target": "quiz-dbms-101",
+      "relationship": "TESTED_IN",
+      "properties": {}
+    },
+    {
+      "id": "c-indexing_TESTED_IN_quiz-dbms-101",
+      "source": "c-indexing",
+      "target": "quiz-dbms-101",
+      "relationship": "TESTED_IN",
+      "properties": {}
+    },
+    {
+      "id": "c-sec-sql-inj_TESTED_IN_quiz-dbms-101",
+      "source": "c-sec-sql-inj",
+      "target": "quiz-dbms-101",
+      "relationship": "TESTED_IN",
+      "properties": {}
+    },
+    {
+      "id": "c-nosql-doc_TESTED_IN_quiz-nosql-graph",
+      "source": "c-nosql-doc",
+      "target": "quiz-nosql-graph",
+      "relationship": "TESTED_IN",
+      "properties": {}
+    },
+    {
+      "id": "c-cache-redis_TESTED_IN_quiz-nosql-graph",
+      "source": "c-cache-redis",
+      "target": "quiz-nosql-graph",
+      "relationship": "TESTED_IN",
+      "properties": {}
+    },
+    {
+      "id": "c-acid-atomicity_TESTED_IN_quiz-acid-trans",
+      "source": "c-acid-atomicity",
+      "target": "quiz-acid-trans",
+      "relationship": "TESTED_IN",
+      "properties": {}
+    },
+    {
+      "id": "c-acid-isolation_TESTED_IN_quiz-acid-trans",
+      "source": "c-acid-isolation",
+      "target": "quiz-acid-trans",
+      "relationship": "TESTED_IN",
+      "properties": {}
+    },
+    {
+      "id": "c-dist-2pc_TESTED_IN_quiz-acid-trans",
+      "source": "c-dist-2pc",
+      "target": "quiz-acid-trans",
+      "relationship": "TESTED_IN",
+      "properties": {}
+    },
+    {
+      "id": "c-sec-sql-inj_TESTED_IN_quiz-app-sec",
+      "source": "c-sec-sql-inj",
+      "target": "quiz-app-sec",
+      "relationship": "TESTED_IN",
+      "properties": {}
+    },
+    {
+      "id": "c-sec-hmac_TESTED_IN_quiz-app-sec",
+      "source": "c-sec-hmac",
+      "target": "quiz-app-sec",
+      "relationship": "TESTED_IN",
+      "properties": {}
+    },
+    {
+      "id": "u-stud-01_HAS_MASTERED_c-rel-model",
+      "source": "u-stud-01",
+      "target": "c-rel-model",
+      "relationship": "HAS_MASTERED",
+      "properties": {
+        "score": 95
+      }
+    },
+    {
+      "id": "u-stud-01_HAS_MASTERED_c-norm-3nf",
+      "source": "u-stud-01",
+      "target": "c-norm-3nf",
+      "relationship": "HAS_MASTERED",
+      "properties": {
+        "score": 90
+      }
+    },
+    {
+      "id": "u-stud-01_STRUGGLING_WITH_c-dist-2pc",
+      "source": "u-stud-01",
+      "target": "c-dist-2pc",
+      "relationship": "STRUGGLING_WITH",
+      "properties": {
+        "score": 45,
+        "attempts": 2
+      }
+    },
+    {
+      "id": "u-stud-02_HAS_MASTERED_c-sec-sql-inj",
+      "source": "u-stud-02",
+      "target": "c-sec-sql-inj",
+      "relationship": "HAS_MASTERED",
+      "properties": {
+        "score": 100
+      }
+    }
+  ]
+}
