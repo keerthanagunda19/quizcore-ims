@@ -928,6 +928,60 @@
       "timestamp": "2026-12-15T14:07:52.568Z",
       "_createdAt": "2026-12-15T14:07:52.568Z",
       "_updatedAt": "2026-12-15T14:07:52.568Z"
+    },
+    {
+      "_id": "doc_692a58ca-6f7",
+      "user_id": "u-stud-01",
+      "event_type": "LOGIN_SUCCESS",
+      "severity": "INFO",
+      "details": {
+        "role": "student"
+      },
+      "timestamp": "2026-12-16T04:25:45.031Z",
+      "_createdAt": "2026-12-16T04:25:45.032Z",
+      "_updatedAt": "2026-12-16T04:25:45.032Z"
+    },
+    {
+      "_id": "doc_79c59bec-964",
+      "user_id": "u-stud-01",
+      "event_type": "LOGIN_SUCCESS",
+      "severity": "INFO",
+      "details": {
+        "role": "student"
+      },
+      "timestamp": "2026-12-20T09:08:28.077Z",
+      "_createdAt": "2026-12-20T09:08:28.077Z",
+      "_updatedAt": "2026-12-20T09:08:28.077Z"
+    },
+    {
+      "_id": "doc_a2d7b5eb-ee8",
+      "attempt_id": "att-a7c2338f-6",
+      "user_id": "u-stud-01",
+      "quiz_id": "quiz-dbms-101",
+      "event_type": "QUIZ_ATTEMPT_STARTED",
+      "severity": "INFO",
+      "metadata": {
+        "startedAt": "2026-12-20T09:08:28.086Z",
+        "clientIp": "::ffff:127.0.0.1"
+      },
+      "_createdAt": "2026-12-20T09:08:28.086Z",
+      "_updatedAt": "2026-12-20T09:08:28.086Z"
+    },
+    {
+      "_id": "doc_40a1af62-c7d",
+      "attempt_id": "att-a7c2338f-6",
+      "user_id": "u-stud-01",
+      "quiz_id": "quiz-dbms-101",
+      "event_type": "ACID_SUBMISSION_COMMITTED",
+      "severity": "INFO",
+      "metadata": {
+        "score": 0,
+        "percentage": 0,
+        "passed": false,
+        "integrityHash": "20dd8ee3bba9b6d120d738d8768bcec885230a47f4adc36799894a7e7b3f8337"
+      },
+      "_createdAt": "2026-12-20T09:08:28.091Z",
+      "_updatedAt": "2026-12-20T09:08:28.091Z"
     }
   ],
   "rich_question_payloads": [

@@ -5,7 +5,7 @@ const path = require('path');
 const { initRelationalDB } = require('./db/relational');
 
 // Initialize Relational Database Schema and Seeds
-initRelationalDB();
+const dbReady = initRelationalDB();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -13,6 +13,17 @@ const PORT = process.env.PORT || 5000;
 // Middleware
 app.use(cors());
 app.use(express.json());
+
+// Ensure SQLite WASM database is initialized before handling any request
+app.use(async (req, res, next) => {
+  try {
+    await dbReady;
+    next();
+  } catch (err) {
+    console.error('Database initialization error:', err);
+    res.status(500).json({ error: 'Database initialization failed', details: err.message });
+  }
+});
 
 // Request logger for API calls
 app.use((req, res, next) => {

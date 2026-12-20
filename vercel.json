@@ -3,17 +3,16 @@
   "buildCommand": "npm run build",
   "outputDirectory": "client/dist",
   "functions": {
+    "api/[...all].js": {
+      "includeFiles": "{server/**,node_modules/sql.js/dist/**}"
+    },
     "api/index.js": {
-      "includeFiles": "server/**"
+      "includeFiles": "{server/**,node_modules/sql.js/dist/**}"
     }
   },
   "rewrites": [
     {
-      "source": "/api/(.*)",
-      "destination": "/api"
-    },
-    {
-      "source": "/(.*)",
+      "source": "/((?!api(?:/|$)).*)",
       "destination": "/index.html"
     }
   ]

@@ -1,4 +1,4 @@
-const Database = require('better-sqlite3');
+const initSqlJs = require('sql.js');
 const path = require('path');
 const fs = require('fs');
 const bcrypt = require('bcryptjs');
@@ -9,14 +9,119 @@ if (!fs.existsSync(DATA_DIR)) {
   fs.mkdirSync(DATA_DIR, { recursive: true });
 }
 const DB_PATH = path.join(DATA_DIR, 'quiz_system.db');
-const db = new Database(DB_PATH);
 
-// Optimize database performance & enable foreign key integrity
-db.pragma('journal_mode = WAL');
-db.pragma('foreign_keys = ON');
+let sqlDb = null;
+let txDepth = 0;
+let initPromise = null;
+
+function saveToDisk() {
+  if (!sqlDb || txDepth > 0) return;
+  try {
+    const data = sqlDb.export();
+    fs.writeFileSync(DB_PATH, Buffer.from(data));
+  } catch (err) {
+    console.error('Error persisting SQLite database:', err.message);
+  }
+}
+
+function normalizeParams(params) {
+  return params.map(p => (p === undefined ? null : p));
+}
+
+const db = {
+  pragma(statement) {
+    if (!sqlDb) return;
+    if (/journal_mode/i.test(statement)) return;
+    sqlDb.run(`PRAGMA ${statement};`);
+  },
+  exec(sql) {
+    if (!sqlDb) throw new Error('Database not initialized');
+    sqlDb.exec(sql);
+    saveToDisk();
+  },
+  prepare(sql) {
+    return {
+      get(...params) {
+        if (!sqlDb) throw new Error('Database not initialized');
+        const stmt = sqlDb.prepare(sql);
+        try {
+          if (params.length > 0) stmt.bind(normalizeParams(params));
+          return stmt.step() ? stmt.getAsObject() : undefined;
+        } finally {
+          stmt.free();
+        }
+      },
+      all(...params) {
+        if (!sqlDb) throw new Error('Database not initialized');
+        const stmt = sqlDb.prepare(sql);
+        try {
+          if (params.length > 0) stmt.bind(normalizeParams(params));
+          const rows = [];
+          while (stmt.step()) {
+            rows.push(stmt.getAsObject());
+          }
+          return rows;
+        } finally {
+          stmt.free();
+        }
+      },
+      run(...params) {
+        if (!sqlDb) throw new Error('Database not initialized');
+        sqlDb.run(sql, normalizeParams(params));
+        const changes = sqlDb.getRowsModified();
+        saveToDisk();
+        return { changes, lastInsertRowid: 0 };
+      }
+    };
+  },
+  transaction(fn) {
+    return (...args) => {
+      if (!sqlDb) throw new Error('Database not initialized');
+      const isOuter = txDepth === 0;
+      if (isOuter) {
+        sqlDb.run('BEGIN TRANSACTION;');
+      }
+      txDepth++;
+      try {
+        const result = fn(...args);
+        txDepth--;
+        if (isOuter) {
+          sqlDb.run('COMMIT;');
+          saveToDisk();
+        }
+        return result;
+      } catch (err) {
+        txDepth--;
+        if (isOuter) {
+          try {
+            sqlDb.run('ROLLBACK;');
+          } catch (_) {}
+        }
+        throw err;
+      }
+    };
+  }
+};
 
 function initRelationalDB() {
-  db.exec(`
+  if (initPromise) return initPromise;
+
+  initPromise = (async () => {
+    const SQL = await initSqlJs({
+      locateFile: (file) => require.resolve(`sql.js/dist/${file}`)
+    });
+
+    if (fs.existsSync(DB_PATH)) {
+      const fileBuffer = fs.readFileSync(DB_PATH);
+      sqlDb = new SQL.Database(fileBuffer);
+    } else {
+      sqlDb = new SQL.Database();
+    }
+
+    // Enable foreign key integrity
+    db.pragma('foreign_keys = ON');
+
+    db.exec(`
     CREATE TABLE IF NOT EXISTS users (
       id TEXT PRIMARY KEY,
       username TEXT UNIQUE NOT NULL,
@@ -125,6 +230,10 @@ function initRelationalDB() {
   seedInitialData();
   seedAdditionalQuizzes();
   normalizeQuizContent();
+  saveToDisk();
+  })();
+
+  return initPromise;
 }
 
 function normalizeQuizContent() {
