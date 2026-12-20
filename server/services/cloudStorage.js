@@ -3,7 +3,8 @@ const path = require('path');
 const crypto = require('crypto');
 const { v4: uuidv4 } = require('uuid');
 
-const STORAGE_ROOT = process.env.VERCEL ? '/tmp/quiz-storage' : path.join(__dirname, '..', 'storage');
+const IS_SERVERLESS = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+const STORAGE_ROOT = IS_SERVERLESS ? '/tmp/quiz-storage' : path.join(__dirname, '..', 'storage');
 const CERTIFICATES_DIR = path.join(STORAGE_ROOT, 'certificates');
 const BACKUPS_DIR = path.join(STORAGE_ROOT, 'backups');
 const MEDIA_DIR = path.join(STORAGE_ROOT, 'media');

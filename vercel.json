@@ -4,10 +4,10 @@
   "outputDirectory": "client/dist",
   "functions": {
     "api/[...all].js": {
-      "includeFiles": "{server/**,node_modules/sql.js/dist/**}"
+      "includeFiles": "server/**"
     },
     "api/index.js": {
-      "includeFiles": "{server/**,node_modules/sql.js/dist/**}"
+      "includeFiles": "server/**"
     }
   },
   "rewrites": [
