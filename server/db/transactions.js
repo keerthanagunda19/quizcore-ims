@@ -1,7 +1,7 @@
 const { db } = require('./relational');
 const { noSqlDB } = require('./nosql');
 const { cacheEngine } = require('./cache');
-const { v4: uuidv4 } = require('uuid');
+const { randomUUID: uuidv4 } = require('crypto');
 
 class TransactionCoordinator {
   /**
